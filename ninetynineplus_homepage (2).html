@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="99plus.ai - Transform retail with 99%+ accuracy using Ambient IoT, Computer Vision, and AI">
+    <title>99plus.ai - Accuracy Beyond 99%</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0a0e27;
+            --secondary-dark: #1a1f3a;
+            --neon-blue: #00f0ff;
+            --neon-purple: #b24bf3;
+            --neon-pink: #ff2e97;
+            --neon-green: #39ff14;
+            --text-light: #ffffff;
+            --text-gray: #a0aec0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .background-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+        }
+
+        .gradient-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.4) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(178, 75, 243, 0.3) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            animation-delay: 5s;
+        }
+
+        .orb-3 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 46, 151, 0.2) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-delay: 10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(50px, -50px) scale(1.1); }
+            50% { transform: translate(-30px, 30px) scale(0.9); }
+            75% { transform: translate(30px, 50px) scale(1.05); }
+        }
+
+        /* Particle Effect */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: var(--neon-blue);
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 15s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) translateX(100px); opacity: 0; }
+        }
+
+        /* Retail Icons Background */
+        .retail-icons {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .retail-icon {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.05;
+            animation: floatIcon 25s ease-in-out infinite;
+        }
+
+        .retail-icon:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+        .retail-icon:nth-child(2) { top: 20%; right: 8%; animation-delay: 3s; }
+        .retail-icon:nth-child(3) { top: 40%; left: 10%; animation-delay: 6s; }
+        .retail-icon:nth-child(4) { top: 60%; right: 12%; animation-delay: 9s; }
+        .retail-icon:nth-child(5) { top: 75%; left: 15%; animation-delay: 12s; }
+        .retail-icon:nth-child(6) { top: 30%; right: 20%; animation-delay: 15s; }
+        .retail-icon:nth-child(7) { top: 85%; right: 25%; animation-delay: 18s; }
+        .retail-icon:nth-child(8) { top: 50%; left: 8%; animation-delay: 21s; }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.05; }
+            25% { transform: translateY(-30px) rotate(5deg); opacity: 0.08; }
+            50% { transform: translateY(-15px) rotate(-5deg); opacity: 0.05; }
+            75% { transform: translateY(-25px) rotate(3deg); opacity: 0.08; }
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: rgba(10, 14, 39, 0.8);
+            border-bottom: 1px solid rgba(0, 240, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 14, 39, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 240, 255, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.5);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 30px rgba(0, 240, 255, 0.5); }
+            50% { box-shadow: 0 0 50px rgba(0, 240, 255, 0.8); }
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .logo-plus {
+            color: var(--neon-green);
+            font-size: 32px;
+            animation: rotate-plus 3s linear infinite;
+        }
+
+        @keyframes rotate-plus {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(90deg); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 12px 28px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            border-radius: 8px;
+            color: white !important;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.6);
+        }
+
+        .nav-cta::after {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 50px;
+            color: var(--neon-blue);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 7rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+
+        .hero h1 .gradient-text {
+            background: linear-gradient(135deg, var(--neon-blue) 0%, var(--neon-purple) 50%, var(--neon-pink) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 3s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero h1 .glow-text {
+            color: var(--neon-green);
+            text-shadow: 0 0 30px var(--neon-green), 0 0 60px var(--neon-green);
+            animation: glow-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow-pulse {
+            0%, 100% { text-shadow: 0 0 30px var(--neon-green), 0 0 60px var(--neon-green); }
+            50% { text-shadow: 0 0 40px var(--neon-green), 0 0 80px var(--neon-green); }
+        }
+
+        .hero-subtitle {
+            font-size: 1.8rem;
+            color: var(--text-gray);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            animation: fadeInUp 1s ease-out 0.4s backwards;
+        }
+
+        /* Founder Badge */
+        .founder-badge {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, rgba(57, 255, 20, 0.1), rgba(0, 240, 255, 0.1));
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 12px;
+            margin: 2rem auto;
+            animation: fadeInUp 1s ease-out 0.5s backwards;
+        }
+
+        .founder-badge-title {
+            font-size: 0.85rem;
+            color: var(--neon-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+        }
+
+        .founder-badge-text {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .founder-badge-stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 0.8rem;
+            padding-top: 0.8rem;
+            border-top: 1px solid rgba(57, 255, 20, 0.2);
+        }
+
+        .founder-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .founder-stat-icon {
+            color: var(--neon-green);
+            font-size: 1.2rem;
+        }
+
+        .founder-stat-text {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+
+        .founder-stat-number {
+            color: var(--neon-green);
+            font-weight: 700;
+        }
+
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 900px;
+            margin: 0 auto 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.6s backwards;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .btn-primary {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 240, 255, 0.5);
+        }
+
+        .btn-secondary {
+            padding: 18px 40px;
+            background: transparent;
+            color: var(--neon-blue);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            border: 2px solid var(--neon-blue);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 4rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 1s backwards;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            margin-top: 0.5rem;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Floating 3D Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .float-cube {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(0, 240, 255, 0.3);
+            border-radius: 8px;
+            animation: float-3d 8s ease-in-out infinite;
+        }
+
+        .float-cube:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .float-cube:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .float-cube:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float-3d {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(0) rotate(180deg); }
+            75% { transform: translateY(-20px) rotate(270deg); }
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(178, 75, 243, 0.1);
+            border: 1px solid rgba(178, 75, 243, 0.3);
+            border-radius: 50px;
+            color: var(--neon-purple);
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--text-light) 0%, var(--text-gray) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .problem-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 20px 60px rgba(0, 240, 255, 0.2);
+        }
+
+        .problem-stat {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-label {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        /* Tech Stack Section */
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tech-card {
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.1);
+            border-radius: 24px;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+        }
+
+        .tech-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .tech-card:hover::after {
+            opacity: 1;
+        }
+
+        .tech-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--neon-blue);
+            box-shadow: 0 25px 70px rgba(0, 240, 255, 0.3);
+        }
+
+        .tech-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .tech-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .tech-description {
+            color: var(--text-gray);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+
+        /* Capabilities Grid */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .capability-card {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.05) 0%, rgba(178, 75, 243, 0.05) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .capability-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .capability-card:hover::before {
+            opacity: 1;
+        }
+
+        .capability-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 240, 255, 0.2);
+        }
+
+        .capability-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .capability-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--neon-blue);
+        }
+
+        .capability-subtitle {
+            color: var(--text-gray);
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .capability-features {
+            list-style: none;
+        }
+
+        .capability-features li {
+            padding: 0.7rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        .capability-features li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--neon-green);
+            font-weight: 700;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(178, 75, 243, 0.1) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 30px;
+            padding: 80px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(0, 240, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            color: var(--text-gray);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 39, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(0, 240, 255, 0.1);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            padding: 0.6rem 0;
+        }
+
+        .footer-section a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--neon-blue);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-gray);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero h1 { font-size: 5rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 3.5rem; }
+            .hero-subtitle { font-size: 1.3rem; }
+            .hero-buttons { flex-direction: column; }
+            .hero-stats { flex-direction: column; gap: 2rem; }
+            .section-title { font-size: 2rem; }
+            .tech-grid, .capabilities-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <!-- Retail Icons Background -->
+    <div class="retail-icons">
+        <div class="retail-icon">🛒</div>
+        <div class="retail-icon">👕</div>
+        <div class="retail-icon">📦</div>
+        <div class="retail-icon">🏪</div>
+        <div class="retail-icon">💍</div>
+        <div class="retail-icon">👟</div>
+        <div class="retail-icon">🛍️</div>
+        <div class="retail-icon">📊</div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container">
+            <a href="#" class="logo">
+                <div class="logo-icon">99<span class="logo-plus">+</span></div>
+                <span class="logo-text">99<span class="logo-plus">+</span>.ai</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#solutions">Solutions</a></li>
+                <li><a href="#platform">Platform</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#contact" class="nav-cta">Request Demo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-elements">
+            <div class="float-cube"></div>
+            <div class="float-cube"></div>
+            <div class="float-cube"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🚀 Powered by Ambient IoT, Computer Vision & AI</div>
+                <h1>
+                    <span class="gradient-text">Accuracy Beyond</span><br>
+                    <span class="glow-text">99%</span>
+                </h1>
+                <p class="hero-subtitle">Retail Intelligence That Actually Works</p>
+                <p class="hero-description">
+                    Real-time visibility across inventory, loss prevention, and customer behavior—powered 
+                    by the fusion of Ambient IoT, Computer Vision, and AI
+                </p>
+                
+                <!-- Founder Credibility Badge -->
+                <div class="founder-badge">
+                    <div class="founder-badge-title">✓ Battle-Tested Expertise</div>
+                    <div class="founder-badge-text">Built by founders who've delivered proven ROI at scale</div>
+                    <div class="founder-badge-stats">
+                        <div class="founder-stat">
+                            <span class="founder-stat-icon">🏪</span>
+                            <span class="founder-stat-text"><span class="founder-stat-number">5,000+</span> stores deployed</span>
+                        </div>
+                        <div class="founder-stat">
+                            <span class="founder-stat-icon">🌏</span>
+                            <span class="founder-stat-text"><span class="founder-stat-number">10+</span> retailers in APAC</span>
+                        </div>
+                        <div class="founder-stat">
+                            <span class="founder-stat-icon">📈</span>
+                            <span class="founder-stat-text">Proven <span class="founder-stat-number">incremental sales</span> & ROI</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-buttons">
+                    <a href="#contact" class="btn-primary">Request Demo</a>
+                    <a href="#platform" class="btn-secondary">See How It Works</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">99.28%</div>
+                        <div class="stat-label">Accuracy Achieved</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1,000+</div>
+                        <div class="stat-label">Locations Deployed</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem reveal">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">THE CHALLENGE</div>
+                <h2 class="section-title">Retail's Accuracy Crisis</h2>
+                <p class="section-subtitle">Traditional solutions can't deliver the precision modern retail demands</p>
+            </div>
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-stat">85%</div>
+                    <div class="problem-label">Average inventory accuracy with manual processes</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-stat">$1.77T</div>
+                    <div class="problem-label">Global retail shrinkage and inventory losses annually</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-stat">30%</div>
+                    <div class="problem-label">Of retail theft occurs in "dark zones" like fitting rooms</div>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-stat">45 days</div>
+                    <div class="problem-label">Average time to detect inventory discrepancies</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section class="tech-section reveal" id="platform">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">OUR TECHNOLOGY</div>
+                <h2 class="section-title">Three Technologies, One Platform</h2>
+                <p class="section-subtitle">The precision intelligence stack for modern retail</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">🔷</div>
+                    <h3 class="tech-title">Ambient IoT</h3>
+                    <p class="tech-description">
+                        Ultra-low power connectivity that turns every item into an intelligent asset. 
+                        Battery-powered sensors with 10+ year lifespan provide continuous tracking without 
+                        manual intervention.
+                    </p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">👁️</div>
+                    <h3 class="tech-title">Computer Vision</h3>
+                    <p class="tech-description">
+                        Advanced AI-powered cameras that see what humans miss. From shelf gaps to suspicious 
+                        behavior patterns, our neural networks process visual data in real-time with 99%+ accuracy.
+                    </p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">🧠</div>
+                    <h3 class="tech-title">Artificial Intelligence</h3>
+                    <p class="tech-description">
+                        Deep learning models trained on billions of retail transactions. Predict demand, prevent 
+                        theft, and optimize operations with intelligence that learns and improves continuously.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="capabilities reveal" id="solutions">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">CAPABILITIES</div>
+                <h2 class="section-title">Complete Retail Intelligence</h2>
+                <p class="section-subtitle">One platform for every aspect of modern retail operations</p>
+            </div>
+            <div class="capabilities-grid">
+                <div class="capability-card">
+                    <div class="capability-icon">📊</div>
+                    <h3 class="capability-title">Inventory Intelligence</h3>
+                    <p class="capability-subtitle">Know exactly what you have, where it is, and when to replenish</p>
+                    <ul class="capability-features">
+                        <li>Real-time stock levels across all locations</li>
+                        <li>Automated cycle counts (daily, not annually)</li>
+                        <li>Predictive replenishment recommendations</li>
+                        <li>99%+ inventory accuracy guaranteed</li>
+                    </ul>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">🛡️</div>
+                    <h3 class="capability-title">Loss Prevention</h3>
+                    <p class="capability-subtitle">Stop shrinkage before it impacts your bottom line</p>
+                    <ul class="capability-features">
+                        <li>AI-powered theft detection and alerts</li>
+                        <li>Fitting room intelligence and monitoring</li>
+                        <li>Unusual behavior pattern recognition</li>
+                        <li>Real-time security team notifications</li>
+                    </ul>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">👥</div>
+                    <h3 class="capability-title">Customer Intelligence</h3>
+                    <p class="capability-subtitle">Understand how customers interact with your products</p>
+                    <ul class="capability-features">
+                        <li>Dwell time and engagement analytics</li>
+                        <li>Hot spot detection and heat mapping</li>
+                        <li>Customer journey tracking through store</li>
+                        <li>Fitting room conversion analytics</li>
+                    </ul>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">📍</div>
+                    <h3 class="capability-title">Real-Time Location</h3>
+                    <p class="capability-subtitle">Track every item from warehouse to customer hands</p>
+                    <ul class="capability-features">
+                        <li>Item-level location accuracy</li>
+                        <li>Store floor to back-of-house visibility</li>
+                        <li>Movement pattern analysis</li>
+                        <li>Misplaced item identification</li>
+                    </ul>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">🎯</div>
+                    <h3 class="capability-title">Space Optimization</h3>
+                    <p class="capability-subtitle">Optimize store layout based on actual behavior</p>
+                    <ul class="capability-features">
+                        <li>Heat map-driven planogram suggestions</li>
+                        <li>High-traffic zone identification</li>
+                        <li>Dead space detection and recommendations</li>
+                        <li>A/B testing for display effectiveness</li>
+                    </ul>
+                </div>
+                <div class="capability-card">
+                    <div class="capability-icon">🏪</div>
+                    <h3 class="capability-title">Warehouse Operations</h3>
+                    <p class="capability-subtitle">Streamline receiving, putaway, picking, and shipping</p>
+                    <ul class="capability-features">
+                        <li>Automated inbound/outbound processing</li>
+                        <li>Real-time inventory visibility</li>
+                        <li>Dock door optimization</li>
+                        <li>Labor productivity analytics</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="reveal" id="contact">
+        <div class="container">
+            <div class="cta-section">
+                <div class="cta-content">
+                    <h2>Ready for 99%+ Accuracy?</h2>
+                    <p>See how 99plus can transform your retail operations</p>
+                    <div class="hero-buttons">
+                        <a href="mailto:business@99plus.ai" class="btn-primary">Schedule Demo</a>
+                        <a href="#resources" class="btn-secondary">Download Whitepaper</a>
+                    </div>
+                    <p style="margin-top: 2rem; color: var(--text-gray);">
+                        📧 business@99plus.ai | 📱 +91 [Your Number] | 🌐 Bengaluru, India
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h3>Solutions</h3>
+                    <ul>
+                        <li><a href="#solutions">Fitting Room Intelligence</a></li>
+                        <li><a href="#solutions">Loss Prevention</a></li>
+                        <li><a href="#solutions">Inventory Intelligence</a></li>
+                        <li><a href="#solutions">Customer Analytics</a></li>
+                        <li><a href="#solutions">Real-Time Location</a></li>
+                        <li><a href="#solutions">Warehouse Operations</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Platform</h3>
+                    <ul>
+                        <li><a href="#platform">Technology Stack</a></li>
+                        <li><a href="#platform">Integrations</a></li>
+                        <li><a href="#platform">Security & Compliance</a></li>
+                        <li><a href="#platform">API Documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#resources">Case Studies</a></li>
+                        <li><a href="#resources">Whitepapers</a></li>
+                        <li><a href="#resources">ROI Calculator</a></li>
+                        <li><a href="#resources">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#careers">Careers</a></li>
+                        <li><a href="#privacy">Privacy Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 99plus.ai. All rights reserved. | Bengaluru, India</p>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Transforming Retail with Intelligence Beyond 99%</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Generate particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal animation
+        const reveals = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        reveals.forEach(reveal => {
+            revealObserver.observe(reveal);
+        });
+
+        // Mouse parallax effect for floating elements
+        document.addEventListener('mousemove', (e) => {
+            const cubes = document.querySelectorAll('.float-cube');
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+
+            cubes.forEach((cube, index) => {
+                const speed = (index + 1) * 20;
+                const x = (mouseX - 0.5) * speed;
+                const y = (mouseY - 0.5) * speed;
+                cube.style.transform = `translate(${x}px, ${y}px) rotate(${x}deg)`;
+            });
+        });
+
+        // Animated counter for stats
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target.toLocaleString();
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current).toLocaleString();
+                }
+            }, 20);
+        };
+
+        // Trigger counter animation when stats come into view
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumbers = entry.target.querySelectorAll('.stat-number');
+                    statNumbers.forEach(stat => {
+                        const text = stat.textContent;
+                        if (text.includes('M')) {
+                            animateCounter(stat, 40);
+                            stat.textContent = stat.textContent + 'M+';
+                        } else if (text.includes('%')) {
+                            animateCounter(stat, 99.28);
+                            setTimeout(() => stat.textContent = '99.28%', 2000);
+                        } else if (text.includes(',')) {
+                            animateCounter(stat, 1000);
+                            setTimeout(() => stat.textContent = '1,000+', 2000);
+                        }
+                    });
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const heroStats = document.querySelector('.hero-stats');
+        if (heroStats) statsObserver.observe(heroStats);
+    </script>
+</body>
+</html><div class="stat-number">40M+</div>
+                        <div class="stat-label">Items Tracked</div>
+                    </div>
+                    <div class="stat-item">
+                        
